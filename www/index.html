@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FamilyMoney</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0A0A0A"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#0A0A0A;--mut:#6B6B6B;--ln:#E5E5E5;--bd:#A3A3A3;--so:#F0F0F0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0A0A;--fg:#fff;--mut:#A3A3A3;--ln:#2A2A2A;--bd:#6B6B6B;--so:#1A1A1A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A0A0A;--fg:#fff;--mut:#A3A3A3;--ln:#2A2A2A;--bd:#6B6B6B;--so:#1A1A1A;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:400 14px/1.4 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+h1,.h{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+#app,#sh .w{max-width:480px;margin:auto}
+#app{padding:24px 20px 130px;animation:up .4s both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pl{0%,100%{box-shadow:0 8px 20px rgba(0,0,0,.25)}50%{box-shadow:0 8px 30px rgba(0,0,0,.45)}}
+.c{border:1px solid var(--ln);border-radius:20px;padding:16px;margin-top:14px;width:100%;text-align:left;background:none;display:block}
+.k{background:var(--fg);color:var(--bg);border-radius:24px;padding:20px;margin-top:20px}.k .m{color:inherit;opacity:.7}
+.m{font-size:12px;color:var(--mut)}
+.t{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:block;margin-top:20px}
+.r{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chip{border:1px solid var(--bd);border-radius:999px;padding:0 14px;min-height:44px;background:var(--bg);cursor:pointer;font-weight:500;transition:transform .15s}
+.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}.chip:active{transform:scale(.96)}
+.gp{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.btn{background:var(--fg);color:var(--bg);border:0;border-radius:16px;height:52px;font-weight:600;font-size:15px;width:100%;cursor:pointer;margin-top:20px;transition:transform .15s}.btn:active{transform:scale(.97)}
+.in{width:100%;height:48px;border:1px solid var(--bd);border-radius:14px;padding:0 14px;background:var(--bg);margin-top:8px}
+.big{height:64px;font:700 32px 'Space Grotesk',sans-serif;text-align:center}
+.ib,.x{min-width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:none;cursor:pointer;font-size:18px}.x{border:0;color:var(--mut);font-size:16px}
+.seg{display:flex;background:var(--so);border-radius:16px;padding:4px;gap:4px;margin-top:16px}.seg button{flex:1;height:44px;border:0;border-radius:12px;background:none;font-weight:600;cursor:pointer}.seg .on{background:var(--fg);color:var(--bg)}
+.g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:4px;margin-top:10px}
+.g>*{height:36px;display:flex;align-items:center;justify-content:center;position:relative;border:0;background:none;font-size:13px;cursor:pointer;width:36px;margin:auto}
+.g .w{font-size:11px;color:var(--mut);font-weight:600;cursor:default}
+.g .td{background:var(--fg);color:var(--bg);border-radius:50%}.g .sl{outline:2px solid var(--fg);border-radius:50%}
+.g .dt::after{content:'';width:4px;height:4px;border-radius:50%;background:currentColor;position:absolute;bottom:2px}
+.tx{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.ci{width:40px;height:40px;border-radius:12px;background:var(--so);display:flex;align-items:center;justify-content:center;font:600 13px 'Space Grotesk';flex:none;overflow:hidden}.ci img{width:100%;height:100%;object-fit:cover}
+.bar{height:6px;border-radius:3px;background:var(--so);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--fg);border-radius:3px}
+.nt{background:var(--so);border-radius:16px;padding:12px 14px;margin-top:8px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+#nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:10}
+#nav div{max-width:480px;margin:auto;display:flex;justify-content:space-around;align-items:flex-start;height:72px;padding-top:8px}
+#nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--mut);min-width:56px;min-height:44px;cursor:pointer}
+#nav .on{color:var(--fg)}#nav .fab{width:56px;height:56px;border-radius:50%;background:var(--fg);color:var(--bg);margin-top:-22px;justify-content:center;animation:pl 2.4s infinite}
+#sh{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 20px 40px;display:none;z-index:20}
+#ts{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;opacity:0;transition:opacity .2s;z-index:30;pointer-events:none;font-weight:600}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav" aria-label="Main" style="display:none"><div></div></nav>
+<div id="sh"></div>
+<div id="ts" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),V=id=>(($('#'+id))||{}).value||'';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const p2=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),uid=()=>Math.random().toString(36).slice(2,9);
+const sum=(L,f)=>L.reduce((s,x)=>s+f(x),0);
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ML=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const CATS=['Food & Veggies','Fuel & Transport','Savings','Miscellaneous','Daily','Dairy Products','Fruits','Bills & Recharges','Others'],TYPES=['Cash','Card','UPI'];
+const BOX={sip:'SIPs & Post accounts',fd:'Fixed Deposits',home:'Savings at home',etf:'ETF & Digital gold'};
+let D;try{D=JSON.parse(localStorage.getItem('fm1'))}catch(e){}
+D=D||{u:[],t:[],r:[],n:[],v:[]};D.x=D.x||[];
+const save=()=>{try{localStorage.setItem('fm1',JSON.stringify(D))}catch(e){toast('Could not save (storage blocked or full)')}S.dv=(S.dv||0)+1;try{localStorage.setItem('fm1d','1')}catch(e){}clearTimeout(save.h);save.h=setTimeout(sy,800)};
+const now=new Date();
+let S={v:!D.code?'fam':D.u.length?'list':'create',me:null,tab:'home',y:now.getFullYear(),m:now.getMonth(),sel:null,per:'month',sh:null,f:{},del:null,ar:0,av:0};
+function toast(t){const e=$('#ts');e.textContent=t;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,2200)}
+const uname=id=>(D.u.find(u=>u.id===id)||{name:'?'}).name;
+const hh=(s,a)=>{let h1=0xdeadbeef^a,h2=0x41c6ce57^a;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(16)};
+const sha=async s=>hh('fm'+s,1)+hh('pin'+s,7);
+const ic=d=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ch=(g,L,cur)=>'<div class="gp">'+L.map(x=>{x=Array.isArray(x)?x:[x,x];return `<button class="chip${x[0]===cur?' on':''}" data-g="${g}" data-v="${esc(x[0])}">${esc(x[1])}</button>`}).join('')+'</div>';
+const grp=(L,f)=>Object.entries(L.reduce((o,x)=>(o[f(x)]=(o[f(x)]||0)+x.a,o),{})).sort((a,b)=>b[1]-a[1]);
+const row=(n,a,t)=>`<div style="margin-top:12px"><div class="r"><span>${esc(n)}</span><b class="h">${inr(a)}</b></div><div class="bar"><i style="width:${t?Math.round(a/t*100):0}%"></i></div></div>`;
+const head=(t,s)=>`<div class="r"><div><div class="m">${s}</div><h1 style="font-size:28px">${t}</h1></div><button class="ib" data-a="tab" data-v="set" aria-label="Account" style="background:var(--fg);color:var(--bg)">${esc(uname(S.me)[0]||'?').toUpperCase()}</button></div>`;
+const txr=x=>`<div class="tx"><div class="ci">${x.p?`<img src="${x.p}" alt="">`:esc(x.c.split(' ').map(w=>w[0]).join('').slice(0,2))}</div><div style="flex:1;min-width:0"><b>${esc(x.w)}</b><div class="m">${esc(x.c)} · ${x.ty} · ${esc(uname(x.by))} · ${x.d.slice(8)} ${MN[+x.d.slice(5,7)-1]}${x.n?' · '+esc(x.n):''}</div></div><b class="h">${x.k==='c'?'+':'−'}${inr(x.a)}</b><button class="x" data-a="dt" data-v="${x.id}" aria-label="Delete entry">${S.del===x.id?'Sure?':'×'}</button></div>`;
+
+function auto(){let c=0;D.v.forEach(i=>{if(!i.mo)return;let[y,m]=i.nx.split('-').map(Number);for(;;){const d=new Date(y,m-1,i.day);if(d>new Date()||(i.end&&ymd(d)>i.end))break;const id='a'+i.id+y+p2(m);if(!D.t.some(t=>t.id===id)){D.t.push({id,k:'d',a:i.mo,w:i.name+' (auto)',c:'Savings',ty:'UPI',d:ymd(d),tm:'00:00',by:i.by,n:'',p:''});i.saved+=i.mo;c++}i.ts=Date.now();m++;if(m>12){m=1;y++}i.nx=y+'-'+p2(m)}});if(c){save();toast(c+' monthly saving(s) added')}}
+
+function login(){
+ if(S.v==='fam')return `<h1 style="font-size:32px;margin-top:40px">Your family space</h1><p class="m">Create one for your family, or join with the code from another phone.</p><label class="t" for="fn">Family name</label><input class="in" id="fn" autocomplete="off"><button class="btn" data-a="nf">Create new family</button><label class="t" for="jc">Or join with family code</label><input class="in" id="jc" autocapitalize="characters" maxlength="8" autocomplete="off"><button class="btn" data-a="jf" style="background:none;color:var(--fg);border:1px solid var(--bd);margin-top:10px">Join family</button><label class="t" for="jf">No internet? Join with a sync file</label><input class="in" id="jf" type="file" accept=".json,application/json,text/plain" style="padding-top:11px">`;
+ if(S.v==='create')return `<h1 style="font-size:32px;margin-top:40px">${D.u.length?'Add member':'Welcome to FamilyMoney'}</h1><p class="m">Your data stays on this phone.</p><label class="t" for="nm">Name</label><input class="in" id="nm" autocomplete="off"><label class="t" for="pn">PIN (4–6 digits)</label><input class="in" id="pn" type="password" inputmode="numeric" maxlength="6"><button class="btn" data-a="mk">Create account</button>${D.u.length?'<button class="chip" data-a="lst" style="margin-top:10px">Back</button>':''}`;
+ if(S.v==='pin')return `<h1 style="font-size:32px;margin-top:40px">Hi, ${esc(uname(S.pu))}</h1><label class="t" for="pn">Enter PIN</label><input class="in" id="pn" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><button class="btn" data-a="go">Unlock</button><button class="chip" data-a="lst" style="margin-top:10px">Not you?</button>`;
+ return `<h1 style="font-size:32px;margin-top:40px">Who’s using FamilyMoney?</h1>${D.u.map(u=>`<button class="c" data-a="pk" data-v="${u.id}"><b class="h" style="font-size:18px">${esc(u.name)}</b></button>`).join('')}<button class="chip" data-a="cr" style="margin-top:16px">+ Add member</button>`;
+}
+
+function home(){
+ const mk=S.y+'-'+p2(S.m+1),T=D.t,bal=sum(T.filter(x=>x.k==='c'),x=>x.a)-sum(T.filter(x=>x.k==='d'),x=>x.a),MT=T.filter(x=>x.d.startsWith(mk));
+ const first=(new Date(S.y,S.m,1).getDay()+6)%7,dim=new Date(S.y,S.m+1,0).getDate(),tdy=ymd(now),marks=new Set([...D.r.map(r=>r.d),...T.map(x=>x.d)]);
+ let cells='MTWTFSS'.split('').map(x=>`<span class="w">${x}</span>`).join('')+'<span></span>'.repeat(first);
+ for(let d=1;d<=dim;d++){const ds=mk+'-'+p2(d);cells+=`<button class="${(ds===tdy?'td ':'')+(ds===S.sel?'sl ':'')+(marks.has(ds)?'dt':'')}" data-a="day" data-v="${ds}" aria-label="${d} ${ML[S.m]}">${d}</button>`}
+ const rm=[...D.r].sort((a,b)=>a.d<b.d?-1:1).slice(0,5),td0=new Date(tdy+'T00:00');
+ const due=r=>{const n=Math.round((new Date(r.d+'T00:00')-td0)/864e5);return n===0?'Due today':n>0?'In '+n+' day'+(n>1?'s':''):-n+' day'+(n<-1?'s':'')+' overdue'};
+ const L=S.sel?T.filter(x=>x.d===S.sel):[...T].sort((a,b)=>(b.d+b.tm).localeCompare(a.d+a.tm)).slice(0,8);
+ return head('Family Money','Good day, '+esc(uname(S.me)))+nudge()+
+ `<div class="k"><div class="m">Family balance</div><div class="h" style="font-size:40px;font-weight:700;margin:4px 0 14px">${inr(bal)}</div><div class="r" style="gap:10px"><div style="flex:1"><div class="m">${ML[S.m]} credit</div><b class="h">+${inr(sum(MT.filter(x=>x.k==='c'),x=>x.a))}</b></div><div style="flex:1"><div class="m">${ML[S.m]} debit</div><b class="h">−${inr(sum(MT.filter(x=>x.k==='d'),x=>x.a))}</b></div></div></div>`+
+ `<div class="c"><div class="r"><b class="h" style="font-size:17px">${ML[S.m]} ${S.y}</b><div><button class="ib" data-a="pm" data-v="-1" aria-label="Previous month">‹</button> <button class="ib" data-a="pm" data-v="1" aria-label="Next month">›</button></div></div><div class="g">${cells}</div></div>`+
+ `<span class="t r"><span>Reminders &amp; bills</span><button class="chip" data-a="ar" style="min-height:36px">${S.ar?'Close':'+ Add'}</button></span>`+
+ (S.ar?`<div class="c"><input class="in" id="rt" placeholder="Bill name" aria-label="Bill name"><input class="in" id="ra" type="number" inputmode="decimal" placeholder="Amount (optional)" aria-label="Amount"><input class="in" id="rd" type="date" value="${tdy}" aria-label="Due date"><button class="btn" data-a="sr" style="margin-top:12px">Save reminder</button></div>`:'')+
+ (rm.map(r=>`<div class="c r" style="padding:12px 14px;margin-top:8px"><div><b>${esc(r.t)}</b><div class="m">${r.a?inr(r.a)+' · ':''}${r.d.slice(8)} ${MN[+r.d.slice(5,7)-1]} · ${due(r)}</div></div><button class="ib" data-a="rp" data-v="${r.id}" aria-label="Mark paid">✓</button></div>`).join('')||'<p class="m">No reminders yet.</p>')+
+ `<span class="t">Quick notes</span>`+D.n.map(n=>`<div class="nt"><span>${esc(n.x)}</span><button class="x" data-a="dn" data-v="${n.id}" aria-label="Delete note">×</button></div>`).join('')+`<div class="r" style="margin-top:8px"><input class="in" id="nn" placeholder="Write a short note" aria-label="Note" style="margin:0"><button class="chip" data-a="sn">Add</button></div>`+
+ `<span class="t r"><span>${S.sel?'Entries on '+S.sel.slice(8)+' '+MN[+S.sel.slice(5,7)-1]:'Recent entries'}</span>${S.sel?'<button class="chip" data-a="day" data-v="'+S.sel+'" style="min-height:36px">Clear</button>':''}</span>`+(L.map(txr).join('')||'<p class="m">No entries yet. Tap + to add one.</p>');
+}
+
+function vault(){
+ const pct=i=>{if(!i.end)return 0;const a=new Date(i.s),b=new Date(i.end);return Math.max(0,Math.min(100,Math.round((now-a)/(b-a)*100)))};
+ return head('Vault','Your savings')+`<div class="k"><div class="m">Total saved</div><div class="h" style="font-size:40px;font-weight:700">${inr(sum(D.v,i=>i.saved))}</div></div>`+
+ Object.keys(BOX).map(k=>{const it=D.v.filter(i=>i.b===k);return `<div class="c"><div class="r"><b class="h" style="font-size:16px">${BOX[k]}</b><b class="h">${inr(sum(it,i=>i.saved))}</b></div>${it.map(i=>`<div style="margin-top:12px"><div class="r"><div style="min-width:0"><div>${esc(i.name)}</div><div class="m">${i.mo?inr(i.mo)+' every month on day '+i.day+' · '+(i.end?'till '+i.end:'no end date')+' · auto in Savings':'Manual'}</div></div><div class="r"><b>${inr(i.saved)}</b><button class="x" data-a="dv" data-v="${i.id}" aria-label="Remove">${S.del===i.id?'Sure?':'×'}</button></div></div>${i.mo&&i.end?`<div class="bar"><i style="width:${pct(i)}%"></i></div>`:''}</div>`).join('')}</div>`}).join('')+
+ `<button class="btn" data-a="av">${S.av?'Close':'+ New saving / plan'}</button>`+
+ (S.av?`<div class="c"><span class="t" style="margin-top:0">Where</span>${ch('bx',Object.entries(BOX),S.f.bx)}<label class="t" for="vn">Name</label><input class="in" id="vn" placeholder="e.g. Nifty SIP"><label class="t" for="vs">Amount saved now (₹)</label><input class="in" id="vs" type="number" inputmode="decimal"><label class="t" for="vm">Monthly amount (optional)</label><input class="in" id="vm" type="number" inputmode="decimal"><label class="t" for="vd">Start date</label><input class="in" id="vd" type="date" value="${ymd(now)}"><label class="t" for="ve">Planned end (optional)</label><input class="in" id="ve" type="date"><button class="btn" data-a="sv2">Save plan</button></div>`:'');
+}
+
+function an(){
+ const P=x=>S.per==='week'?(x.d>=ymd(new Date(now.getFullYear(),now.getMonth(),now.getDate()-6))&&x.d<=ymd(now)):S.per==='month'?x.d.startsWith(ymd(now).slice(0,7)):x.d.startsWith(String(now.getFullYear()));
+ const L=D.t.filter(P),dL=L.filter(x=>x.k==='d'),cr=sum(L.filter(x=>x.k==='c'),x=>x.a),db=sum(dL,x=>x.a);
+ const bars=[...Array(6)].map((_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()-5+i,1),k=d.getFullYear()+'-'+p2(d.getMonth()+1),f=t=>sum(D.t.filter(x=>x.k===t&&x.d.startsWith(k)),x=>x.a);return{l:MN[d.getMonth()],c:f('c'),d:f('d')}}),mx=Math.max(1,...bars.map(b=>Math.max(b.c,b.d)));
+ const sg=(p,l)=>`<button data-g="per" data-v="${p}" class="${S.per===p?'on':''}">${l}</button>`;
+ return head('Analysis','Where the money went')+`<div class="seg">${sg('week','Week')+sg('month','Month')+sg('year','Year')}</div><div class="r" style="gap:10px;margin-top:14px"><div class="c" style="margin:0"><div class="m">Credit</div><b class="h" style="font-size:22px">${inr(cr)}</b></div><div class="c" style="margin:0"><div class="m">Debit</div><b class="h" style="font-size:22px">${inr(db)}</b></div></div>`+
+ `<div class="c"><span class="t" style="margin-top:0">Credit vs debit · 6 months</span><div class="r" style="align-items:flex-end;margin-top:14px">${bars.map(b=>`<div style="flex:1;text-align:center"><div style="display:flex;align-items:flex-end;justify-content:center;gap:3px;height:112px"><i style="width:12px;height:${Math.round(b.c/mx*110)}px;background:var(--fg);border-radius:4px 4px 0 0"></i><i style="width:12px;height:${Math.round(b.d/mx*110)}px;background:var(--bd);border-radius:4px 4px 0 0"></i></div><div class="m">${b.l}</div></div>`).join('')}</div><div class="m" style="margin-top:8px">■ Credit &nbsp; <span style="color:var(--bd)">■</span> Debit</div></div>`+
+ `<div class="c"><span class="t" style="margin-top:0">Spending by category</span>${grp(dL,x=>x.c).map(([n,a])=>row(n,a,db)).join('')||'<p class="m">No spending in this period.</p>'}</div>`+
+ `<div class="c"><span class="t" style="margin-top:0">Spending by person</span>${grp(dL,x=>x.by).map(([n,a])=>row(uname(n),a,db)).join('')||'<p class="m">Nothing yet.</p>'}</div>`;
+}
+
+function set(){return head('Settings','Account')+`<div class="c"><b class="h" style="font-size:18px">${esc(uname(S.me))}</b><div class="m">${esc(D.fn||"")} · ${D.u.length} member(s)</div></div><span class="t">Auto sync</span><div class="c" style="margin-top:8px"><div class="m">Family code · share it with the other phones</div><b class="h" style="font-size:26px;letter-spacing:.12em">${D.code}</b><div class="m">${!cloud()?"Cloud not set up yet (see DB at top of script)":S.ok?"Synced "+new Date(S.ok).toLocaleTimeString():"Waiting for internet"}</div><button class="chip" data-a="syn" style="margin-top:10px">Sync now</button></div><span class="t">Manual backup (file)</span><div class="c" style="margin-top:8px"><div class="m">Last file sync: ${syncAge()}</div><button class="btn" data-a="shr" style="margin-top:12px">Send my sync file</button><label class="t" for="imf">Import files from others</label><input class="in" id="imf" type="file" accept=".json,application/json,text/plain" multiple style="padding-top:11px"><p class="m">Once a week everyone sends their file to the family WhatsApp group and imports the others’ files. Order doesn’t matter and nothing gets duplicated.</p></div><button class="btn" data-a="lock">Lock / switch user</button><button class="btn" data-a="cr" style="background:none;color:var(--fg);border:1px solid var(--bd);margin-top:10px">+ Add member</button><button class="btn" data-a="rst" style="margin-top:24px;background:none;color:var(--mut);border:1px solid var(--ln)">${S.del==='rst'?'Tap again to erase everything':'Leave family (erase this phone)'}</button>`}
+
+function sheet(){const f=S.f;return `<div class="r"><button class="ib" data-a="cl" aria-label="Close">×</button><b class="h" style="font-size:18px">New entry</b><span style="width:44px"></span></div><div class="seg"><button data-g="k" data-v="c" class="${f.k==='c'?'on':''}">+ Credit</button><button data-g="k" data-v="d" class="${f.k==='d'?'on':''}">− Debit</button></div>
+<label class="t" for="amt">Amount (₹)</label><input class="in big" id="amt" type="number" inputmode="decimal" placeholder="0">
+<label class="t" for="wh">For what</label><input class="in" id="wh" placeholder="e.g. Vegetables from market" autocomplete="off">
+<span class="t">Category</span>${ch('c',CATS,f.c)}<span class="t">Type</span>${ch('ty',TYPES,f.ty)}
+<label class="t" for="dt">Date &amp; time</label><div class="r" style="gap:10px"><input class="in" id="dt" type="date" value="${ymd(now)}"><input class="in" id="tm" type="time" value="${p2(now.getHours())}:${p2(now.getMinutes())}"></div>
+<span class="t">Done by</span>${ch('by',D.u.map(u=>[u.id,u.name]),f.by)}
+<label class="t" for="ph">Photo (optional)</label><input class="in" id="ph" type="file" accept="image/*" style="padding-top:11px"><div class="m" id="pm"></div>
+<label class="t" for="nt">Notes (optional)</label><input class="in" id="nt" autocomplete="off"><button class="btn" data-a="sv">Save entry</button>`}
+
+function R(){
+ const y=scrollY,app=S.v==='app';
+ $('#app').innerHTML=app?({home,vault,an,set}[S.tab])():login();
+ const nv=$('#nav');nv.style.display=app?'block':'none';
+ const b=(k,l,d)=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ic(d)}${l}</button>`;
+ nv.firstElementChild.innerHTML=b('home','Home','<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>')+b('vault','Vault','<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>')+`<button class="fab" data-a="add" aria-label="Add entry">${ic('<path d="M12 5v14M5 12h14"/>')}</button>`+b('an','Analysis','<path d="M5 21V11M12 21V4M19 21v-7"/>')+b('set','Settings','<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>');
+ const sh=$('#sh');if(S.sh){sh.innerHTML='<div class="w">'+sheet()+'</div>';sh.style.display='block'}else sh.style.display='none';
+ scrollTo(0,y);
+}
+
+const del=(k,id)=>{D[k]=D[k].filter(x=>x.id!==id);D.x.push(id)};
+const gen=()=>{const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return[...crypto.getRandomValues(new Uint8Array(8))].map(b=>al[b%32]).join('')};
+function mrg(a,b){const o={code:a.code||b.code,fn:a.fn||b.fn,x:[...new Set([...(a.x||[]),...(b.x||[])])]},X=new Set(o.x);['u','t','r','n','v'].forEach(k=>{const m=new Map();[...(a[k]||[]),...(b[k]||[])].forEach(i=>{const p=m.get(i.id);if(!p||(i.ts||0)>(p.ts||0))m.set(i.id,i.p===''&&p&&p.p?{...i,p:p.p}:i);else if(!p.p&&i.p)m.set(i.id,{...p,p:i.p})});o[k]=[...m.values()].filter(i=>!X.has(i.id))});return o}
+// 1) Paste your Firebase Realtime Database URL here (see steps), e.g. https://myapp-default-rtdb.firebaseio.com
+const DB='PASTE_YOUR_DATABASE_URL_HERE';
+const cloud=()=>/^https:\/\/.+(firebaseio\.com|firebasedatabase\.app)/.test(DB);
+let sb=0;
+async function sy(f){if(!D.code||sb||!cloud())return;sb=1;try{
+ const u=DB.replace(/\/$/,'')+'/f/'+D.code,dv=S.dv||0,b0=JSON.stringify(D),dirty=localStorage.getItem('fm1d');
+ if(!f&&!dirty){const r=await fetch(u+'/m.json');if(!r.ok)throw 0;if(await r.json()===(+localStorage.getItem('fm1m')||0)){S.ok=Date.now();sb=0;return}}
+ const g=await fetch(u+'.json');if(!g.ok)throw 0;const srv=await g.json()||{};
+ D=mrg(D,srv);
+ const miss=['u','t','r','n','v'].some(k=>{const s=new Set((srv[k]||[]).map(i=>i.id));return D[k].some(i=>!s.has(i.id))})||D.x.some(i=>!(srv.x||[]).includes(i));
+ if(dirty||miss||!srv.u){D.m=Date.now();const p=await fetch(u+'.json',{method:'PUT',body:JSON.stringify(D,(k,v)=>k==='p'?'':v)});if(!p.ok)throw 0;localStorage.setItem('fm1m',D.m);if((S.dv||0)===dv)localStorage.removeItem('fm1d')}else localStorage.setItem('fm1m',srv.m||0);
+ try{localStorage.setItem('fm1',JSON.stringify(D))}catch(e){}
+ S.ok=Date.now();if(JSON.stringify(D)!==b0&&(S.v==='list'||(S.v==='app'&&!S.sh&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))))R()
+}catch(e){S.ok=0}sb=0}
+const syncAge=()=>{const t=+localStorage.getItem('fm1ls')||0;return t?Math.floor((Date.now()-t)/864e5)+' day(s) ago':'never'};
+const nudge=()=>{const t=+localStorage.getItem('fm1ls')||0,d=(Date.now()-t)/864e5;return !cloud()&&D.u.length>1&&d>7?`<button class="c" data-a="tab" data-v="set" style="margin-top:16px;padding:12px 16px"><b>Time to sync with family</b><div class="m">${t?Math.floor(d)+' days since last sync':'You haven’t synced yet'} · tap to open</div></button>`:''};
+async function imp(L){let n=0,bad=0;for(const f of L){try{const x=JSON.parse(await f.text());if(!Array.isArray(x.u)||!Array.isArray(x.t))throw 0;if(D.code&&x.code!==D.code){bad++;continue}D=mrg(D,x);n++}catch(e){bad++}}if(n){save();try{localStorage.setItem('fm1ls',Date.now())}catch(e){}if(S.v==='fam'||S.v==='create')S.v=D.u.length?'list':'create'}R();toast(n?'Imported '+n+' file(s)'+(bad?', skipped '+bad:''):'Nothing imported (wrong family or file)')}
+const A={
+ async jf(){const c=V('jc').trim().toUpperCase();if(!/^[A-Z2-9]{8}$/.test(c))return toast('The code has 8 letters/digits');if(!cloud())return toast('Cloud is not set up in this app');try{const r=await fetch(DB.replace(/\/$/,'')+'/f/'+c+'.json'),x=r.ok&&await r.json();if(!x||!x.u)return toast('Family code not found');D=mrg({code:c,x:[]},x);D.code=c;localStorage.setItem('fm1m',x.m||0);save();S.v=D.u.length?'list':'create';R()}catch(e){toast('No internet')}},
+ async syn(){await sy(1);R();toast(S.ok?'Synced':'Could not reach the cloud')},
+ nf(){const fn=V('fn').trim();if(!fn)return toast('Enter a family name');D.code=gen();D.fn=fn;save();S.v='create';R()},
+ async shr(){const j=JSON.stringify(D),n='familymoney-'+uname(S.me).replace(/\W/g,'')+'-'+ymd(now)+'.json',f=new File([j],n,{type:'application/json'});try{localStorage.setItem('fm1ls',Date.now())}catch(e){}
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'FamilyMoney sync'});R();return}}catch(e){if(e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;a.click();toast('File saved. Send it to your family.');R()},
+ lst(){S.v='list';R()},cr(){S.v='create';S.me?S.me=S.me:0;R()},pk(v){S.pu=v;S.v='pin';R()},
+ async mk(){const n=V('nm').trim(),p=V('pn');if(!n)return toast('Enter a name');if(!/^\d{4,6}$/.test(p))return toast('PIN must be 4–6 digits');const u={id:uid(),name:n,h:await sha(p)};D.u.push(u);save();S.me=u.id;S.v='app';S.tab='home';auto();R()},
+ async go(){const u=D.u.find(x=>x.id===S.pu);if(u&&await sha(V('pn'))===u.h){S.me=u.id;S.v='app';S.tab='home';auto();R()}else toast('Wrong PIN')},
+ tab(v){S.tab=v;S.del=null;scrollTo(0,0);R()},lock(){S.me=null;S.v='list';R()},
+ pm(v){S.m+=+v;if(S.m<0){S.m=11;S.y--}if(S.m>11){S.m=0;S.y++}S.sel=null;R()},day(v){S.sel=S.sel===v?null:v;R()},
+ ar(){S.ar=!S.ar;R()},sr(){const t=V('rt').trim();if(!t)return toast('Add a bill name');D.r.push({id:uid(),t,a:+V('ra')||0,d:V('rd')||ymd(now)});save();S.ar=0;R()},
+ rp(v){const r=D.r.find(x=>x.id===v);if(r&&r.a)D.t.push({id:uid(),k:'d',a:r.a,w:r.t,c:'Bills & Recharges',ty:'UPI',d:ymd(now),tm:p2(now.getHours())+':'+p2(now.getMinutes()),by:S.me,n:'Paid reminder',p:''});del('r',v);save();R();toast('Marked paid')},
+ sn(){const x=V('nn').trim();if(!x)return;D.n.push({id:uid(),x});save();R()},dn(v){del('n',v);save();R()},
+ dt(v){if(S.del===v){del('t',v);S.del=null;save()}else S.del=v;R()},
+ dv(v){if(S.del===v){del('v',v);S.del=null;save()}else S.del=v;R()},
+ add(){S.f={k:'d',c:CATS[0],ty:'UPI',by:S.me};S.sh='tx';R()},cl(){S.sh=null;R()},
+ sv(){const a=+V('amt'),w=V('wh').trim();if(!(a>0))return toast('Enter an amount');if(!w)return toast('Add what it was for');const f=S.f;D.t.push({id:uid(),k:f.k,a,w,c:f.c,ty:f.ty,d:V('dt')||ymd(now),tm:V('tm')||'00:00',by:f.by,n:V('nt').trim(),p:f.p||''});save();S.sh=null;R();toast('Entry saved')},
+ av(){S.av=!S.av;S.f={bx:'sip'};R()},
+ sv2(){const name=V('vn').trim(),saved=+V('vs')||0,mo=+V('vm')||0,st=V('vd')||ymd(now);if(!name)return toast('Add a name');const i={id:uid(),b:S.f.bx||'sip',name,saved,s:st,end:V('ve'),by:S.me,mo:0};if(mo){let d=new Date(st+'T00:00');const day=Math.min(d.getDate(),28);d.setDate(day);while(d<=new Date())d.setMonth(d.getMonth()+1);i.mo=mo;i.day=day;i.nx=d.getFullYear()+'-'+p2(d.getMonth()+1)}D.v.push(i);save();S.av=0;R();toast('Saved to Vault')},
+ exp(){navigator.clipboard.writeText(JSON.stringify(D)).then(()=>toast('Backup copied'),()=>toast('Copy blocked by browser'))},
+ imp(){try{const x=JSON.parse(V('im'));if(!Array.isArray(x.u)||!Array.isArray(x.t))throw 0;D=mrg(D,x);save();S.v='list';S.me=null;R();toast('Restored')}catch(e){toast('Not a valid backup')}},
+ rst(){if(S.del==='rst'){D={u:[],t:[],r:[],n:[],v:[],x:[]};save();S.del=null;S.me=null;S.v='fam';R()}else{S.del='rst';R()}}
+};
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-g]');
+ if(c){const g=c.dataset.g,v=c.dataset.v;if(g==='per'){S.per=v;R();return}S.f[g]=v;document.querySelectorAll('[data-g="'+g+'"]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));return}
+ const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset.v);
+});
+document.addEventListener('change',e=>{
+ if(e.target.id!=='ph'||!e.target.files[0])return;
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,480/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);S.f.p=cv.toDataURL('image/jpeg',.6);$('#pm').textContent='Photo added ✓'};im.src=r.result};r.readAsDataURL(e.target.files[0]);
+});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener('change',e=>{if(e.target.id==='imf'||e.target.id==='jf'){imp([...e.target.files]);e.target.value=''}});
+setInterval(()=>{if(!document.hidden)sy()},30000);addEventListener('online',()=>sy(1));document.addEventListener('visibilitychange',()=>{if(!document.hidden)sy()});
+R();sy(1);
+</script>
+</body>
+</html>
